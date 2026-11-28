@@ -53,7 +53,7 @@ function init_run(): void {
 function version_check(): string {
     $text = (string)@file_get_contents(root_path('/etc/unraid-version'));
     if (!preg_match('/version="?([0-9]+\.[0-9]+\.[0-9]+)"?\s*$/m', trim($text), $m)) fail('Cannot determine stable Unraid version');
-    if (!preg_match('/^(6\.12\.[0-9]+|7\.[0-3]\.[0-9]+)$/D', $m[1])) fail('Unsupported Unraid version : '.$m[1]);
+    if (!preg_match('/^(6\.12\.[0-9]+|7\.[0-4]\.[0-9]+)$/D', $m[1])) fail('Unsupported Unraid version : '.$m[1]);
     if (php_uname('m') !== 'x86_64') fail('x86_64 architecture required');
     return $m[1];
 }

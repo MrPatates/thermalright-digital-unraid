@@ -79,3 +79,7 @@ Local tests already simulate interrupted installations. Do not cut server power 
 Switch Unraid to French and reload the plugin: confirm settings, help, buttons, schedule weekdays, status and errors are translated. Switch back to English and confirm it returns to English even if a previously saved locale was French. Test another installed language, including Arabic for panel direction if available. The rest of Unraid must retain its native layout.
 
 Confirm saved RGB colors, thermal category selection and schedule remain unchanged after language changes. The server clock must retain the Unraid timezone, with the weekday translated. Technical source names and diagnostic logs remain English. Native-speaker review and physical layout checks for long translations remain welcome; automated PHP/FPM/UI checks do not replace them.
+
+## Unraid 7.4.1 update check
+
+Use release 2026.11.28.1 or newer. Retry the permanent installation URL and confirm the log no longer reports `Unsupported Unraid version: 7.4.1`. Open Settings, check version detection and saved CPU sensor/RGB/schedule values, then start the backend and verify real temperature, load, watts and MHz on the physical display. Check scheduled off/wake, and test normal restart/autostart when convenient. A failed installation of the old release occurs before its version guard permits activation; an old local `.plg` must be replaced with the new manifest.

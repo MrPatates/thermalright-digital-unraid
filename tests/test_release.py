@@ -39,7 +39,7 @@ class ReleaseTests(unittest.TestCase):
         self.assertEqual(wrapper.findtext('Project'), project)
         self.assertEqual(wrapper.findtext('Icon'), icon)
         self.assertEqual(wrapper.findtext('MinVer'), '6.12.0')
-        self.assertEqual(wrapper.findtext('MaxVer'), '7.3.999')
+        self.assertEqual(wrapper.findtext('MaxVer'), '7.4.999')
         self.assertIn('LF12', wrapper.findtext('Overview'))
         files = {str(p.relative_to(BASE)) for p in exporter.source_files()}
         self.assertTrue({'README.md', 'README.fr.md', 'ca_profile.xml', 'plugins/thermalright-digital.xml', 'icon.svg', 'icon.png', 'plugin/README.md'} <= files)

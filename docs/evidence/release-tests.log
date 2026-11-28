@@ -8,7 +8,7 @@ test_offline_manifest_remains_available (test_release.ReleaseTests.test_offline_
 test_source_export_excludes_binary_dependencies (test_release.ReleaseTests.test_source_export_excludes_binary_dependencies) ... ok
 
 ----------------------------------------------------------------------
-Ran 8 tests in 0.458s
+Ran 8 tests in 0.364s
 
 OK
 Download verified: backend/test.whl

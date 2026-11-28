@@ -12,10 +12,11 @@ test_schedule_persists_and_old_client_preserves_it (__main__.FpmTests.test_sched
 test_settings_save_and_reject_invalid_interval (__main__.FpmTests.test_settings_save_and_reject_invalid_interval) ... ok
 test_start_stop_under_real_fpm_without_array (__main__.FpmTests.test_start_stop_under_real_fpm_without_array) ... ok
 test_status_under_real_fpm (__main__.FpmTests.test_status_under_real_fpm) ... ok
+test_unraid_741_status_and_settings (__main__.FpmTests.test_unraid_741_status_and_settings) ... ok
 test_visual_test_is_explicit_transient_and_requires_ready_backend (__main__.FpmTests.test_visual_test_is_explicit_transient_and_requires_ready_backend) ... ok
 test_visual_test_refuses_scheduled_off_without_creating_marker (__main__.FpmTests.test_visual_test_refuses_scheduled_off_without_creating_marker) ... ok
 
 ----------------------------------------------------------------------
-Ran 16 tests in 5.145s
+Ran 17 tests in 7.675s
 
 OK

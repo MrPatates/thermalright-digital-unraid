@@ -52,7 +52,8 @@ class FpmTests(unittest.TestCase):
         timezone=Path('/etc/localtime')
         if timezone.exists() or timezone.is_symlink():timezone.unlink()
         timezone.symlink_to('/usr/share/zoneinfo/UTC')
-        Path('/etc/unraid-version').write_text('version="7.3.4"\n')
+        cls.unraid_version=os.environ.get('TD_TEST_UNRAID_VERSION','7.3.4')
+        Path('/etc/unraid-version').write_text('version="'+cls.unraid_version+'"\n')
         Path('/var/local/emhttp/var.ini').write_text('csrf_token="native-token"\nmdState="STOPPED"\n')
         if not Path('/usr/bin/php').exists():Path('/usr/bin/php').symlink_to('/usr/local/bin/php')
         shutil.copyfile(BASE/'tests/fake-docker.php','/usr/bin/docker')
@@ -191,8 +192,22 @@ php_admin_value[auto_prepend_file] = /work/tests/fixtures/unraid-local-prepend.p
 
     def test_status_under_real_fpm(self):
         code,data=self.request()
-        self.assertEqual(code,200);self.assertEqual(data['unraid'],'7.3.4')
+        self.assertEqual(code,200);self.assertEqual(data['unraid'],self.unraid_version)
         self.assertEqual(data['metrics']['cpu_temp'],38.75)
+
+    def test_unraid_741_status_and_settings(self):
+        version=Path('/etc/unraid-version')
+        original=version.read_bytes()
+        try:
+            version.write_text('version="7.4.1"\n')
+            code,data=self.request()
+            self.assertEqual(code,200);self.assertEqual(data['unraid'],'7.4.1')
+            code,_=self.request('settings',settings=json.dumps(dict(autostart=False,interval=3,sensor='auto')))
+            self.assertEqual(code,200)
+            code,data=self.request()
+            self.assertEqual(code,200);self.assertEqual(data['settings']['interval'],3)
+        finally:
+            version.write_bytes(original)
 
     def test_logs_under_real_fpm(self):
         code,data=self.request('logs');self.assertEqual((code,data),(200,{'logs':''}))

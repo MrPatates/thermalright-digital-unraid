@@ -7,6 +7,6 @@ test_static_and_dynamic_ui_messages_have_master_entries (__main__.TranslationTes
 test_translation_support_never_writes_core_language_files (__main__.TranslationTests.test_translation_support_never_writes_core_language_files) ... ok
 
 ----------------------------------------------------------------------
-Ran 7 tests in 0.027s
+Ran 7 tests in 0.024s
 
 OK

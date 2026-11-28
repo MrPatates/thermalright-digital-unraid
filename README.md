@@ -6,7 +6,7 @@
 
 A community plugin that controls the USB display of a Thermalright Peerless Assassin 140 Digital from Unraid Settings. It provides a multilingual interface, real host CPU metrics and a TRCC 9.11.2 driver in an isolated Docker container. It adds no global Python, pip, User Scripts or systemd installation to Unraid.
 
-Version **2026.11.01.2**, licensed under **GPL-3.0-or-later**. Core functionality, including CPU watts and temperature colors by category, was confirmed by the user with version .7 on **Unraid 7.3.4**, USB **0416:8001**, **LF12** profile. Other accepted versions and layouts still need hardware validation. This release adds automatic interface translation for all 27 Unraid languages, including French; see the [test report](docs/TEST-REPORT.md) for validation limits.
+Version **2026.11.28.1**, licensed under **GPL-3.0-or-later**. Core functionality, including CPU watts and temperature colors by category, was confirmed by the user with version .7 on **Unraid 7.3.4**, USB **0416:8001**, **LF12** profile. Other accepted versions and layouts still need hardware validation. This release accepts stable Unraid 7.4.x, including 7.4.1, and adds checks with PHP 8.4.28; see the [test report](docs/TEST-REPORT.md) for validation limits.
 
 ## Features
 
@@ -31,20 +31,20 @@ Use a published stable release; draft assets are inaccessible to Unraid. Version
 
 Open **Settings → THERMALRIGHT DIGITAL**, select the CPU sensor and click **Start** while the array and Docker are running. Autostart is disabled by default. After updating, reload with **Ctrl+F5**. Settings are retained. Check for public updates in the Plugins tab.
 
-The plugin accepts stable x86_64 Unraid **6.12.x and 7.0.x–7.3.x**. Other versions and prereleases are refused; this compatibility guard does not certify every accepted version.
+The plugin accepts stable x86_64 Unraid **6.12.x and 7.0.x–7.4.x**. Other versions and prereleases are refused; this compatibility guard does not certify every accepted version.
 
 ### Offline installation
 
 Download the complete release ZIP, verify `SHA256SUMS`, then copy the **entire `thermalright-digital` directory** to `/boot/config/plugins/`. Select this file in the Unraid plugin installer:
 
 ```text
-/boot/config/plugins/thermalright-digital/packages/2026.11.01.2/thermalright-digital.plg
+/boot/config/plugins/thermalright-digital/packages/2026.11.28.1/thermalright-digital.plg
 ```
 
 Or run:
 
 ```bash
-plugin install /boot/config/plugins/thermalright-digital/packages/2026.11.01.2/thermalright-digital.plg
+plugin install /boot/config/plugins/thermalright-digital/packages/2026.11.28.1/thermalright-digital.plg
 ```
 
 Allow about 85 MiB on the boot flash and 250 MiB in Docker storage. The plugin creates no appdata, Docker volume or private network.

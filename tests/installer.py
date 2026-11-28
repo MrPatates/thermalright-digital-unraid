@@ -58,6 +58,50 @@ class InstallerTests(unittest.TestCase):
     def current(self):
         return json.loads((self.active/'release.json').read_text())['version']
 
+    def test_fresh_install_on_unraid_741(self):
+        self.write('etc/unraid-version','version="7.4.1"\n')
+        self.install()
+        self.assertEqual(self.current(),'2026.10.31.1')
+        result=subprocess.run(['php',str(self.active/'control.php'),'version-check'],env=self.env,capture_output=True,text=True,timeout=10)
+        self.assertEqual((result.returncode,result.stdout.strip()),(0,'7.4.1'))
+
+    def test_upgrade_to_unraid_741_preserves_settings_and_ownership(self):
+        self.write('etc/unraid-version','version="7.3.4"\n')
+        self.install()
+        cfg=self.root/'boot/config/plugins/thermalright-digital/settings.json'
+        settings=json.loads(cfg.read_text());settings['interval']=5
+        settings['rgb']['mode']='temperature';settings['rgb']['temperature_zones']=['temperature']
+        settings['quiet_hours'].update(enabled=True,days=[1,5],start='22:30',end='06:15')
+        cfg.write_text(json.dumps(settings))
+        inventory=self.root/'boot/config/plugins/thermalright-digital/inventory.json'
+        instance=json.loads(inventory.read_text())['instance']
+        self.write('etc/unraid-version','version="7.4.1"\n')
+        self.install('2026.10.31.2')
+        self.assertEqual(self.current(),'2026.10.31.2')
+        self.assertEqual(json.loads(cfg.read_text()),settings)
+        self.assertEqual(json.loads(inventory.read_text())['instance'],instance)
+
+    def test_installer_and_controller_agree_on_stable_version_boundaries(self):
+        controller=['php','/work/plugin/control.php','version-check']
+        accepted=['6.12.0','6.12.99','7.0.0','7.1.4','7.2.0','7.3.6','7.4.0','7.4.1','7.4.99']
+        for version in accepted:
+            with self.subTest(accepted=version):
+                self.write('etc/unraid-version','version="'+version+'"\n')
+                result=subprocess.run(controller,env=self.env,capture_output=True,text=True,timeout=10)
+                self.assertEqual((result.returncode,result.stdout.strip()),(0,version))
+                self.install()
+        state=self.root/'boot/config/plugins/thermalright-digital'
+        preserved={p:p.read_bytes() for p in [state/'settings.json',state/'inventory.json',self.active/'release.json',self.root/'docker.json']}
+        rejected=['6.11.0','6.13.0','7.5.0','8.0.0','7.4.1-rc1','7.4.0-beta.1','7.4.1+build','7.4','7.4.1junk']
+        for version in rejected:
+            with self.subTest(rejected=version):
+                self.write('etc/unraid-version','version="'+version+'"\n')
+                result=subprocess.run(controller,env=self.env,capture_output=True,text=True,timeout=10)
+                self.assertNotEqual(result.returncode,0)
+                result=self.install(ok=False)
+                self.assertIn('Unsupported Unraid version',result.stdout+result.stderr)
+                self.assertEqual({p:p.read_bytes() for p in preserved},preserved)
+
     def test_install_reinstall_update_and_explicit_rollback(self):
         self.install();self.assertEqual(self.current(),'2026.10.31.1')
         cfg=self.root/'boot/config/plugins/thermalright-digital/settings.json'
@@ -125,7 +169,7 @@ class InstallerTests(unittest.TestCase):
         self.install(ok=False);self.assertEqual(p.read_text(),'existing')
 
     def test_unsupported_unraid_is_refused(self):
-        self.write('etc/unraid-version','version="7.4.0"\n')
+        self.write('etc/unraid-version','version="7.5.0"\n')
         self.install(ok=False);self.assertFalse(self.active.exists())
 
     def url_fixture(self):

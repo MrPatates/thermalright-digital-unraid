@@ -9,7 +9,7 @@ function fs_save(array $s): void {json_write(getenv('TD_FAKE_STATE'),$s);}
 function fixture(): void {
  $root='/tmp/td-test-'.bin2hex(random_bytes(4));mkdir($root);putenv('TD_TEST_ROOT='.$root);
  putenv('TD_TEST_DOCKER=/work/tests/fake-docker.php');putenv('TD_FAKE_STATE='.$root.'/docker.json');
- put($root.'/etc/unraid-version',"version=\"7.2.0\"\n");put($root.'/var/local/emhttp/var.ini',"mdState=\"STARTED\"\ncsrf_token=\"test\"\n");
+ put($root.'/etc/unraid-version',"version=\"7.4.1\"\n");put($root.'/var/local/emhttp/var.ini',"mdState=\"STARTED\"\ncsrf_token=\"test\"\n");
  put($root.'/proc/stat',"cpu  100 0 100 800 0 0 0 0 0 0\n");
  foreach(['idVendor'=>'0416','idProduct'=>'8001','busnum'=>'1','devnum'=>'5','product'=>'Thermalright'] as $f=>$v)put($root.'/sys/bus/usb/devices/1-2/'.$f,$v);
  put($root.'/dev/bus/usb/001/005','');
@@ -29,10 +29,10 @@ function drop_fixture(): void { $root=getenv('TD_TEST_ROOT'); if(is_file(run_dir
 try {
  fixture();$i=inventory();$id=$i['instance'];
  check(cli(['ctl','initialize'])===0 && inventory()['instance']===$id,'reinstall preserves instance and settings');
- check(version_check()==='7.2.0','Unraid version detection');
+ check(version_check()==='7.4.1','Unraid 7.4.1 version detection');
  put(root_path('/etc/unraid-version'),'version="8.0.0"');
  try{version_check();check(false,'version rejection');}catch(RuntimeException $e){check(true,'unsupported version rejected');}
- put(root_path('/etc/unraid-version'),'version="7.2.0"');
+ put(root_path('/etc/unraid-version'),'version="7.4.1"');
  init_run();$s=sample(config());check($s['cpu_temp']===55.0 && $s['cpu_load']===null,'real temperature, first load unavailable');
  put(root_path('/proc/stat'),"cpu  120 0 120 860 0 0 0 0 0 0\n");$s=sample(config());check(abs($s['cpu_load']-40)<0.01,'load calculated from host /proc/stat');
  unlink(root_path('/sys/class/hwmon/hwmon0/temp1_input'));check(sample(config())['cpu_temp']===null,'missing temperature stays null');

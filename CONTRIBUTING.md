@@ -14,7 +14,7 @@ CONTAINER_ENGINE=docker bash scripts/build.sh
 # Alternative: CONTAINER_ENGINE=podman bash scripts/build.sh
 ```
 
-The build runs PHP CLI, PHP-FPM, JavaScript, worker and release tests, then verifies the image and bundle. PHP tests write native paths inside disposable containers: do not run `tests/run.sh` or `tests/test_http_fpm.py` directly on a real server. Lifecycle tests simulate Docker. Physical display tests follow the [validation guide](docs/VALIDATION-UNRAID.md).
+The build runs PHP CLI and PHP-FPM tests under pinned PHP 8.3 and 8.4.28 images, plus JavaScript, worker, translation and release tests, then verifies the image and bundle. PHP tests write native paths inside disposable containers: do not run `tests/run.sh` or `tests/test_http_fpm.py` directly on a real server. Lifecycle tests simulate Docker. Physical display tests follow the [validation guide](docs/VALIDATION-UNRAID.md).
 
 Build logs are in `.build/logs/` and deliverables in `dist/`. Local third-party archives are ignored by Git; `dependencies.lock.json` records their versions and hashes.
 

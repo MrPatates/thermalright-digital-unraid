@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026.11.28.1 — Unraid 7.4 compatibility
+
+- Accept stable Unraid 7.4.x, including 7.4.1, in both the native installer and runtime controller. Community Apps maximum version is now 7.4.999.
+- Preserve rejection of prereleases, unsupported minor/major versions and non-x86_64 hosts.
+- Test a fresh 7.4.1 installation, upgrade from 7.3.4 with saved RGB/schedule settings and ownership, and installer/controller agreement across version boundaries.
+- Run PHP CLI and real PHP-FPM checks with both pinned PHP 8.3 and PHP 8.4.28 images; the PHP 8.4 HTTP fixture reports Unraid 7.4.1. These are isolated compatibility checks; physical validation on Unraid 7.4.1 remains required.
+
 ## 2026.11.01.2 — multilingual settings
 
 - Restored French and added settings-page translations for all 27 Unraid languages, including English. Follows the native Unraid language without a separate selector.

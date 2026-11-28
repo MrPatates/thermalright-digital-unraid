@@ -9,7 +9,7 @@ No syntax errors detected in plugin/ThermalrightDigital.page
 No syntax errors detected in tests/fake-docker.php
 PASS native initialization
 PASS reinstall preserves instance and settings
-PASS Unraid version detection
+PASS Unraid 7.4.1 version detection
 PASS unsupported version rejected
 PASS real temperature, first load unavailable
 PASS load calculated from host /proc/stat
@@ -57,7 +57,7 @@ PASS Docker WebUI links to native plugin settings
 Private resources removed. The Unraid manager will finish removing the manifest; run the audit after 10 seconds.
 PASS compact-name instance is removed through the ownership inventory
 PASS native initialization
-Pre-existing or unknown file preserved : /tmp/td-test-c85ef19e/boot/config/plugins/thermalright-digital/unknown.txt
+Pre-existing or unknown file preserved : /tmp/td-test-16839a4f/boot/config/plugins/thermalright-digital/unknown.txt
 PASS unknown file preserved and incomplete cleanup reported
 Private resources removed. The Unraid manager will finish removing the manifest; run the audit after 10 seconds.
 PASS cleanup can be retried
@@ -80,13 +80,13 @@ READ-ONLY AUDIT ; active version protected : 2026.10.31.3
 CANDIDATE old version : 2026.10.31.1
 CANDIDATE old version : 2026.10.31.2
 CANDIDATE Unraid autostart entry : thermalright-screen
-CANDIDATE verified legacy Docker template : /tmp/td-clean-c622c7db/boot/config/plugins/dockerMan/templates-user/my-thermalright-screen.xml
+CANDIDATE verified legacy Docker template : /tmp/td-clean-23cbc741/boot/config/plugins/dockerMan/templates-user/my-thermalright-screen.xml
 CANDIDATE legacy container : old
 CANDIDATE legacy image : old-image
 CANDIDATE legacy appdata verified through its mount : /mnt/user/appdata/thermalright-screen
 CANDIDATE volume labeled legacy resource : old-volume
 CANDIDATE network labeled legacy resource : old-network
-REVIEW, KEPT : reference in /tmp/td-clean-c622c7db/boot/config/plugins/dockerMan/templates-user/my-thermalright-screen.xml
+REVIEW, KEPT : reference in /tmp/td-clean-23cbc741/boot/config/plugins/dockerMan/templates-user/my-thermalright-screen.xml
 Appdata still present : /mnt/user/appdata/thermalright-screen (removed only with mount evidence from the labeled container).
 Run again with --apply to remove only the verified candidates above.
 PASS nettoyage : audit reports remaining resources
@@ -95,7 +95,7 @@ CLEANUP ; active version protected : 2026.10.31.3
 REMOVING old version : 2026.10.31.1
 REMOVING old version : 2026.10.31.2
 REMOVING Unraid autostart entry : thermalright-screen
-REMOVING verified legacy Docker template : /tmp/td-clean-c622c7db/boot/config/plugins/dockerMan/templates-user/my-thermalright-screen.xml
+REMOVING verified legacy Docker template : /tmp/td-clean-23cbc741/boot/config/plugins/dockerMan/templates-user/my-thermalright-screen.xml
 REMOVING legacy container : old
 REMOVING legacy image : old-image
 REMOVING legacy appdata verified through its mount : /mnt/user/appdata/thermalright-screen
@@ -118,7 +118,7 @@ REMOVING old version : 2026.10.31.1
 REMOVING old version : 2026.10.31.2
 REMOVING volume labeled legacy resource : old-volume
 REMOVING network labeled legacy resource : old-network
-REVIEW, KEPT : reference in /tmp/td-clean-9b81dcc2/boot/config/plugins/dockerMan/templates-user/my-thermalright-screen.xml
+REVIEW, KEPT : reference in /tmp/td-clean-44826add/boot/config/plugins/dockerMan/templates-user/my-thermalright-screen.xml
 Appdata still present : /mnt/user/appdata/thermalright-screen (removed only with mount evidence from the labeled container).
 Verified resource cleanup complete. Items marked KEPT/REVIEW remain in place.
 PASS nettoyage : resources without ownership evidence reported and preserved
@@ -127,7 +127,7 @@ CLEANUP ; active version protected : 2026.10.31.3
 REMOVING old version : 2026.10.31.1
 REMOVING old version : 2026.10.31.2
 REMOVING Unraid autostart entry : thermalright-screen
-REMOVING verified legacy Docker template : /tmp/td-clean-67c48365/boot/config/plugins/dockerMan/templates-user/my-thermalright-screen.xml
+REMOVING verified legacy Docker template : /tmp/td-clean-47190b14/boot/config/plugins/dockerMan/templates-user/my-thermalright-screen.xml
 REMOVING legacy container : old
 KEPT : shared image old-image
 KEPT : shared path or symbolic link /mnt/user/appdata/thermalright-screen
@@ -138,10 +138,10 @@ Verified resource cleanup complete. Items marked KEPT/REVIEW remain in place.
 PASS nettoyage : shared dependencies prevent complete cleanup
 PASS nettoyage : shared image/directory and recovery journal preserved
 CLEANUP ; active version protected : 2026.10.31.3
-KEPT : Unknown file preserved : /tmp/td-clean-ea70697b/boot/config/plugins/thermalright-digital/packages/2026.10.31.1/foreign.txt
+KEPT : Unknown file preserved : /tmp/td-clean-0d0178f6/boot/config/plugins/thermalright-digital/packages/2026.10.31.1/foreign.txt
 REMOVING old version : 2026.10.31.2
 REMOVING Unraid autostart entry : thermalright-screen
-REMOVING verified legacy Docker template : /tmp/td-clean-ea70697b/boot/config/plugins/dockerMan/templates-user/my-thermalright-screen.xml
+REMOVING verified legacy Docker template : /tmp/td-clean-0d0178f6/boot/config/plugins/dockerMan/templates-user/my-thermalright-screen.xml
 REMOVING legacy container : old
 REMOVING legacy image : old-image
 REMOVING legacy appdata verified through its mount : /mnt/user/appdata/thermalright-screen
@@ -154,7 +154,7 @@ CLEANUP ; active version protected : 2026.10.31.3
 REMOVING old version : 2026.10.31.1
 REMOVING old version : 2026.10.31.2
 REMOVING Unraid autostart entry : thermalright-screen
-REMOVING verified legacy Docker template : /tmp/td-clean-c7872ac7/boot/config/plugins/dockerMan/templates-user/my-thermalright-screen.xml
+REMOVING verified legacy Docker template : /tmp/td-clean-518451d6/boot/config/plugins/dockerMan/templates-user/my-thermalright-screen.xml
 REMOVING legacy container : old
 REMOVING legacy image : old-image
 REMOVING legacy appdata verified through its mount : /mnt/fast_pool/appdata/thermalright-screen
@@ -168,7 +168,7 @@ CLEANUP ; active version protected : 2026.10.31.3
 REMOVING old version : 2026.10.31.1
 REMOVING old version : 2026.10.31.2
 REMOVING Unraid autostart entry : thermalright-screen
-REMOVING verified legacy Docker template : /tmp/td-clean-4699afda/boot/config/plugins/dockerMan/templates-user/my-thermalright-screen.xml
+REMOVING verified legacy Docker template : /tmp/td-clean-59f1992a/boot/config/plugins/dockerMan/templates-user/my-thermalright-screen.xml
 REMOVING legacy container : old
 REMOVING legacy image : old-image
 REMOVING volume labeled legacy resource : old-volume
@@ -384,22 +384,25 @@ test_backend_failure_rolls_back_running_installation (__main__.InstallerTests.te
 test_corrupt_payload_is_refused_without_activation (__main__.InstallerTests.test_corrupt_payload_is_refused_without_activation) ... ok
 test_failed_first_install_cleans_created_files (__main__.InstallerTests.test_failed_first_install_cleans_created_files) ... ok
 test_failed_update_restores_old_code_and_settings (__main__.InstallerTests.test_failed_update_restores_old_code_and_settings) ... ok
+test_fresh_install_on_unraid_741 (__main__.InstallerTests.test_fresh_install_on_unraid_741) ... ok
 test_install_reinstall_update_and_explicit_rollback (__main__.InstallerTests.test_install_reinstall_update_and_explicit_rollback) ... ok
+test_installer_and_controller_agree_on_stable_version_boundaries (__main__.InstallerTests.test_installer_and_controller_agree_on_stable_version_boundaries) ... ok
 test_preexisting_configuration_folder_is_preserved (__main__.InstallerTests.test_preexisting_configuration_folder_is_preserved) ... ok
 test_preexisting_unmarked_ui_folder_is_preserved (__main__.InstallerTests.test_preexisting_unmarked_ui_folder_is_preserved) ... ok
 test_sigkill_interruption_is_recoverable (__main__.InstallerTests.test_sigkill_interruption_is_recoverable) ... ok
 test_unsupported_unraid_is_refused (__main__.InstallerTests.test_unsupported_unraid_is_refused) ... ok
-test_url_corrupt_download_preserves_current_install (__main__.InstallerTests.test_url_corrupt_download_preserves_current_install) ... 127.0.0.1 - - [01/Nov/2026 02:24:45] "GET /thermalright-digital/packages/2026.10.31.3/payload.txz HTTP/1.1" 200 -
+test_upgrade_to_unraid_741_preserves_settings_and_ownership (__main__.InstallerTests.test_upgrade_to_unraid_741_preserves_settings_and_ownership) ... ok
+test_url_corrupt_download_preserves_current_install (__main__.InstallerTests.test_url_corrupt_download_preserves_current_install) ... 127.0.0.1 - - [28/Nov/2026 18:17:37] "GET /thermalright-digital/packages/2026.10.31.3/payload.txz HTTP/1.1" 200 -
 ok
-test_url_failed_activation_removes_downloaded_package (__main__.InstallerTests.test_url_failed_activation_removes_downloaded_package) ... 127.0.0.1 - - [01/Nov/2026 02:24:46] "GET /thermalright-digital/packages/2026.10.31.3/payload.txz HTTP/1.1" 200 -
-127.0.0.1 - - [01/Nov/2026 02:24:46] "GET /thermalright-digital/packages/2026.10.31.3/release.json HTTP/1.1" 200 -
+test_url_failed_activation_removes_downloaded_package (__main__.InstallerTests.test_url_failed_activation_removes_downloaded_package) ... 127.0.0.1 - - [28/Nov/2026 18:17:38] "GET /thermalright-digital/packages/2026.10.31.3/payload.txz HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 18:17:38] "GET /thermalright-digital/packages/2026.10.31.3/release.json HTTP/1.1" 200 -
 ok
-test_url_fetches_missing_files_and_boots_offline (__main__.InstallerTests.test_url_fetches_missing_files_and_boots_offline) ... 127.0.0.1 - - [01/Nov/2026 02:24:46] "GET /thermalright-digital/packages/2026.10.31.3/payload.txz HTTP/1.1" 200 -
-127.0.0.1 - - [01/Nov/2026 02:24:46] "GET /thermalright-digital/packages/2026.10.31.3/release.json HTTP/1.1" 200 -
-127.0.0.1 - - [01/Nov/2026 02:24:47] "GET /thermalright-digital/packages/2026.10.31.3/backend-image.tar.xz HTTP/1.1" 200 -
+test_url_fetches_missing_files_and_boots_offline (__main__.InstallerTests.test_url_fetches_missing_files_and_boots_offline) ... 127.0.0.1 - - [28/Nov/2026 18:17:39] "GET /thermalright-digital/packages/2026.10.31.3/payload.txz HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 18:17:39] "GET /thermalright-digital/packages/2026.10.31.3/release.json HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 18:17:39] "GET /thermalright-digital/packages/2026.10.31.3/backend-image.tar.xz HTTP/1.1" 200 -
 ok
 
 ----------------------------------------------------------------------
-Ran 12 tests in 13.868s
+Ran 15 tests in 16.518s
 
 OK

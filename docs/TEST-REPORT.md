@@ -2,7 +2,7 @@
 
 ## Automated coverage
 
-Release 2026.11.01.2 covers 410 automated tests/checks, including 59 schedule checks and multilingual PHP, PHP-FPM, UI, catalog and packaging checks. The build runs the following suites against actual pinned PHP/TRCC dependencies. Docker lifecycle fixtures simulate the Docker API; they do not access a production daemon or USB device.
+Release 2026.11.28.1 covers 414 distinct automated tests/checks, including 59 schedule checks and multilingual PHP, PHP-FPM, UI, catalog and packaging checks. The build repeats the PHP CLI/integration/installer and real PHP-FPM suites under PHP 8.3 and PHP 8.4.28, totaling 721 test/check executions. The following suites use actual pinned PHP/TRCC dependencies. Docker lifecycle fixtures simulate the Docker API; they do not access a production daemon or USB device.
 
 - Worker tests: TRCC layouts and masks, unavailable/zero/overflow readings, RGB modes, brightness, thermal category selection, smoothing, stale feeds, visual-test lifetime and error paths.
 - PHP lifecycle tests: ownership, version guard, host sampling, single supervisor, USB address change, container isolation, stop/uninstall, unavailable Docker, pre-existing/shared resources and exact native manifest cleanup.
@@ -27,6 +27,7 @@ The first public .8 release passed both GitHub workflows and anonymous asset ver
 
 | Check | Status |
 |---|---|
+| Installation, host sensors and physical USB behavior on Unraid 7.4.1 / LF12 | Isolated fixture checks; physical confirmation still required |
 | Installation and core display behavior on Unraid 7.3.4 / LF12 | User confirmed with .7 |
 | CPU k10temp/Tctl detection | Confirmed in user CLI output |
 | RAPL package-0 watts and cpufreq MHz on LF12 | User confirmed after .6 |
@@ -43,7 +44,7 @@ The original workstation used Podman for actual image execution and simulated Do
 To rerun after building:
 
 ```bash
-CONTAINER_ENGINE=podman bash scripts/check.sh localhost/thermalright-digital:2026.11.01.2
+CONTAINER_ENGINE=podman bash scripts/check.sh localhost/thermalright-digital:2026.11.28.1
 ```
 
 PHP fixtures remain in disposable containers with no host Docker socket. Their image versions/digests are pinned in `scripts/check.sh`.
@@ -73,3 +74,11 @@ The schedule and compact Docker layout still need the physical checks in VALIDAT
 All 27 official Unraid locales are bundled, including English. Seven catalog checks cover exact key coverage, nonempty UTF-8 plain text, preserved named placeholders, UI source coverage and no writes to core language packs. Forty-nine PHP checks cover native/session/config selection, explicit English, aliases, allowlisted paths, missing/corrupt entries, safe HTML/JSON, actual French/Arabic page rendering and native overrides. The UI suite includes one behavior check per locale covering state, server clock, errors, RGB targeting and unchanged serialized settings. Three additional real PHP-FPM tests render every locale, verify English restoration and test HTML/script escaping. Release checks verify all catalogs and the helper are exported and readable in the payload.
 
 This verifies integration and catalog integrity, not native-speaker fluency. Translations and long-text layout remain open to community review. Physical testing with Unraid's installed language packs remains on the manual validation list. Technical logs and diagnostics intentionally remain English.
+
+## Unraid 7.4.1 compatibility release
+
+The user's native plugin-manager output showed the old embedded version guard rejecting `7.4.1` before activation. The installer and controller now share the accepted stable range 6.12.x and 7.0.x–7.4.x, matching Community Apps metadata. Installer tests exercise fresh 7.4.1 installation, upgrade from 7.3.4 with saved temperature categories/schedule/instance, accepted minor boundaries and rejection before existing settings or Docker state are changed. Prereleases, malformed versions, 7.5.x and 8.x remain rejected. Lifecycle fixtures now exercise 7.4.1 version metadata.
+
+The full PHP CLI/integration/installer and real FastCGI suites pass under pinned PHP 8.3 and PHP 8.4.28 images. The latter HTTP environment reports Unraid 7.4.1 and checks status, settings, CSRF, locale rendering and errors. The native local_prepend fixture still matches the current official implementation byte for byte when checked for this release. An isolated PHP container with simulated Docker is not a booted Unraid server; native installation, autostart and USB display output still need user confirmation on 7.4.1.
+
+Runtime review used the official [7.4.0 release notes](https://docs.unraid.net/unraid-os/release-notes/7.4.0/) and [7.4.1 release notes](https://docs.unraid.net/unraid-os/release-notes/7.4.1/), including WebGUI/plugin-manager changes and PHP 8.4.28. These sources inform the compatibility scope rather than proving physical hardware behavior.

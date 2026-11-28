@@ -18,7 +18,7 @@ ram="$testroot/var/run/$name"
 pkg="$state/packages/$version"
 [[ $(uname -m) == x86_64 ]] || { echo 'x86_64 required' >&2; exit 1; }
 v=$(sed -n 's/^version="\{0,1\}\([0-9][0-9.]*\)"\{0,1\}$/\1/p' "$testroot/etc/unraid-version")
-[[ $v =~ ^(6\.12\.[0-9]+|7\.[0-3]\.[0-9]+)$ ]] || { echo "Unsupported Unraid version: $v" >&2; exit 1; }
+[[ $v =~ ^(6\.12\.[0-9]+|7\.[0-4]\.[0-9]+)$ ]] || { echo "Unsupported Unraid version: $v" >&2; exit 1; }
 [[ ! -L "$state" && ! -L "$active" ]] || { echo 'Directory replaced by a symbolic link' >&2; exit 1; }
 @FETCH_PACKAGE@
 [[ -f "$pkg/payload.txz" && -f "$pkg/release.json" && -f "$pkg/backend-image.tar.xz" && -f "$pkg/$name.plg" ]] || { echo "Copy the COMPLETE bundle to $pkg before installation" >&2; exit 1; }
